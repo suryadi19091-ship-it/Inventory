@@ -44,7 +44,7 @@ Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])-
 
 // Admin Auth
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
-Route::post('/admin/login', [AuthController::class, 'login']);
+Route::post('/admin/login', [AuthController::class, 'login'])->middleware('rate.limit:5,1'); // 5 attempts per minute
 Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
 // Admin Protected Routes

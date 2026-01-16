@@ -120,10 +120,15 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
+        // Check if product has been ordered
         if ($product->orderItems()->count() > 0) {
             return back()->with('error', 'Tidak dapat menghapus produk yang sudah pernah dipesan!');
         }
         
+        // Delete related inventory transactions first
+        $product->inventoryTransactions()->delete();
+        
+        // Delete product image
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
         }

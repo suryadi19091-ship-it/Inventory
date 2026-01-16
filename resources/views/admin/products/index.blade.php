@@ -86,15 +86,15 @@
                             @endif
                         </td>
                         <td class="px-5 py-4">
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 relative">
                                 <a href="{{ route('admin.products.edit', $product) }}" class="w-8 h-8 flex items-center justify-center rounded-lg text-indigo-600 hover:bg-indigo-50 transition-colors" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('Hapus produk ini?')">
+                                <form action="{{ route('admin.products.destroy', $product) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus produk {{ addslashes($product->name) }}?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="w-8 h-8 flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50 transition-colors" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                    <button type="submit" class="w-8 h-8 flex items-center justify-center rounded-lg text-red-600 hover:bg-red-50 transition-colors cursor-pointer" title="Hapus">
+                                        <i class="bi bi-trash pointer-events-none"></i>
                                     </button>
                                 </form>
                             </div>
