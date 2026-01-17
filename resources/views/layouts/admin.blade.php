@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') - Admin TokoKu</title>
+    <title>@yield('title', 'Dashboard') - Admin Deni Market</title>
     
     <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
@@ -20,7 +20,7 @@
             <!-- Brand -->
             <div class="h-16 flex items-center px-6 border-b border-slate-700">
                 <i class="bi bi-shop text-xl text-indigo-400 mr-3"></i>
-                <span class="text-xl font-bold">TokoKu</span>
+                <span class="text-xl font-bold">Deni Market</span>
             </div>
             
             <!-- Navigation -->

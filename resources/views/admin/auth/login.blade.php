@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin - TokoKu</title>
+    <title>Login Admin - Deni Market</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -16,7 +16,7 @@
                 <div class="w-16 h-16 mx-auto mb-3 bg-white/20 rounded-2xl flex items-center justify-center">
                     <i class="bi bi-shop text-3xl"></i>
                 </div>
-                <h2 class="text-2xl font-bold">TokoKu Admin</h2>
+                <h2 class="text-2xl font-bold">Deni Market Admin</h2>
                 <p class="text-white/80 mt-1">Masuk ke dashboard admin</p>
             </div>
             

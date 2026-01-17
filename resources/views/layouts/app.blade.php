@@ -3,14 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TokoKu - Belanja Online Mudah dan Aman">
-    <title>@yield('title', 'TokoKu') - {{ config('app.name') }}</title>
+    <meta name="description" content="Deni Market - Belanja Online Mudah dan Aman">
+    <title>@yield('title', 'Beranda') - Deni Market</title>
     
     <!-- Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     
     <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
     @stack('styles')
 </head>
@@ -22,7 +25,7 @@
                 <!-- Logo -->
                 <a href="{{ route('home') }}" class="flex items-center space-x-2">
                     <i class="bi bi-shop text-2xl text-indigo-600"></i>
-                    <span class="text-xl md:text-2xl font-bold gradient-text">TokoKu</span>
+                    <span class="text-xl md:text-2xl font-bold gradient-text">Deni Market</span>
                 </a>
                 
                 <!-- Desktop Menu -->
@@ -47,9 +50,36 @@
                             </span>
                         @endif
                     </a>
-                    <a href="{{ route('admin.login') }}" class="text-gray-500 hover:text-indigo-600 p-2 transition-colors">
-                        <i class="bi bi-person-circle text-xl"></i>
-                    </a>
+                    
+                    @if(Auth::guard('customer')->check())
+                        <!-- User Dropdown -->
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open" class="flex items-center space-x-2 text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-lg hover:bg-indigo-50 transition-colors">
+                                <i class="bi bi-person-circle text-xl"></i>
+                                <span class="hidden sm:inline text-sm font-medium">{{ Auth::guard('customer')->user()->name }}</span>
+                                <i class="bi bi-chevron-down text-xs"></i>
+                            </button>
+                            <div x-show="open" @click.away="open = false" x-transition class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
+                                <div class="px-4 py-2 border-b border-gray-100">
+                                    <p class="text-sm font-medium text-gray-900">{{ Auth::guard('customer')->user()->name }}</p>
+                                    <p class="text-xs text-gray-500">{{ Auth::guard('customer')->user()->email }}</p>
+                                </div>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center">
+                                        <i class="bi bi-box-arrow-right mr-2"></i>Keluar
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    @else
+                        <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-lg hover:bg-indigo-50 font-medium transition-colors">
+                            <i class="bi bi-box-arrow-in-right mr-2"></i>Masuk
+                        </a>
+                        <a href="{{ route('login') }}" class="sm:hidden text-gray-500 hover:text-indigo-600 p-2 transition-colors">
+                            <i class="bi bi-person-circle text-xl"></i>
+                        </a>
+                    @endif
                     
                     <!-- Mobile Menu Button -->
                     <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-indigo-600 transition-colors">
@@ -66,6 +96,26 @@
                 <a href="{{ route('products.index') }}" class="flex items-center py-3 px-2 text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors {{ request()->routeIs('products.*') ? 'text-indigo-600 bg-indigo-50' : '' }}">
                     <i class="bi bi-grid mr-3 text-lg"></i> Produk
                 </a>
+                @if(Auth::guard('customer')->check())
+                    <div class="border-t border-gray-100 mt-2 pt-2">
+                        <div class="px-2 py-2 text-sm text-gray-500">{{ Auth::guard('customer')->user()->email }}</div>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="flex items-center w-full py-3 px-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                                <i class="bi bi-box-arrow-right mr-3 text-lg"></i> Keluar
+                            </button>
+                        </form>
+                    </div>
+                @else
+                    <div class="border-t border-gray-100 mt-2 pt-2">
+                        <a href="{{ route('login') }}" class="flex items-center py-3 px-2 text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                            <i class="bi bi-box-arrow-in-right mr-3 text-lg"></i> Masuk
+                        </a>
+                        <a href="{{ route('register') }}" class="flex items-center py-3 px-2 text-gray-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                            <i class="bi bi-person-plus mr-3 text-lg"></i> Daftar
+                        </a>
+                    </div>
+                @endif
             </div>
         </div>
     </nav>
@@ -108,7 +158,7 @@
                 <div class="col-span-2 md:col-span-1">
                     <div class="flex items-center space-x-2 mb-4">
                         <i class="bi bi-shop text-2xl text-indigo-400"></i>
-                        <span class="text-xl font-bold">TokoKu</span>
+                        <span class="text-xl font-bold">Deni Market</span>
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed">Platform belanja online terpercaya dengan berbagai produk berkualitas.</p>
                 </div>
@@ -146,7 +196,7 @@
             </div>
             
             <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
-                <p>&copy; {{ date('Y') }} TokoKu. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} Deni Market. All rights reserved.</p>
             </div>
         </div>
     </footer>

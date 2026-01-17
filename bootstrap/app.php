@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Middleware aliases
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'customer' => \App\Http\Middleware\CustomerAuth::class,
             'security.headers' => \App\Http\Middleware\SecurityHeaders::class,
             'rate.limit' => \App\Http\Middleware\RateLimiter::class,
             'sanitize' => \App\Http\Middleware\SanitizeInput::class,

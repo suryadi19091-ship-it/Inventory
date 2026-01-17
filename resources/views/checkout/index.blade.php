@@ -23,7 +23,7 @@
                         <div class="p-5 sm:p-6 space-y-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
-                                <input type="text" name="customer_name" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('customer_name') border-red-500 @enderror" value="{{ old('customer_name') }}" required>
+                            <input type="text" name="customer_name" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('customer_name') border-red-500 @enderror" value="{{ old('customer_name', Auth::guard('customer')->user()->name ?? '') }}" required>
                                 @error('customer_name')
                                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                                 @enderror
@@ -32,14 +32,14 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
-                                    <input type="email" name="customer_email" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('customer_email') border-red-500 @enderror" value="{{ old('customer_email') }}" required>
+                                    <input type="email" name="customer_email" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('customer_email') border-red-500 @enderror" value="{{ old('customer_email', Auth::guard('customer')->user()->email ?? '') }}" required>
                                     @error('customer_email')
                                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                                     @enderror
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-2">No. Telepon <span class="text-red-500">*</span></label>
-                                    <input type="text" name="customer_phone" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('customer_phone') border-red-500 @enderror" value="{{ old('customer_phone') }}" placeholder="08xxxxxxxxxx" required>
+                                    <input type="text" name="customer_phone" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('customer_phone') border-red-500 @enderror" value="{{ old('customer_phone', Auth::guard('customer')->user()->phone ?? '') }}" placeholder="08xxxxxxxxxx" required>
                                     @error('customer_phone')
                                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                                     @enderror
@@ -48,7 +48,7 @@
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Pengiriman <span class="text-red-500">*</span></label>
-                                <textarea name="shipping_address" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('shipping_address') border-red-500 @enderror" placeholder="Alamat lengkap (Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos)" required>{{ old('shipping_address') }}</textarea>
+                                <textarea name="shipping_address" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors @error('shipping_address') border-red-500 @enderror" placeholder="Alamat lengkap (Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos)" required>{{ old('shipping_address', Auth::guard('customer')->user()->address ?? '') }}</textarea>
                                 @error('shipping_address')
                                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                                 @enderror
